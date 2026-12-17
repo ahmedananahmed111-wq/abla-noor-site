@@ -12,6 +12,10 @@
     var seg = /b$/.test(f) ? ' ب' : (/a$/.test(f) ? ' أ' : '');
     return 'صفحة ' + n + seg;
   }
+  function pageCount(b){
+    var s={}; (b.files||[]).forEach(function(f){ var m=f.match(/p(\d{3})/); s[m?parseInt(m[1],10):f]=1; });
+    return Object.keys(s).length;
+  }
   function top(title, sub, back){
     return '<div class="top">'+
       (back?'<button class="ib" onclick="location.hash=\''+back+'\'">›</button>':'<div class="logo"><img src="nour.jpg" alt=""></div>')+
@@ -76,14 +80,14 @@
         var b = done[t];
         if(b){
           delete done[t];
-          h += '<button class="tile '+b.cls+'" onclick="location.hash=\'#/b/'+b.id+'\'"><div class="g">'+b.icon+'</div><b>'+esc(b.title)+'</b><s>'+b.files.length+' صفحة</s></button>';
+          h += '<button class="tile '+b.cls+'" onclick="location.hash=\'#/b/'+b.id+'\'"><div class="g">'+b.icon+'</div><b>'+esc(b.title)+'</b><s>'+pageCount(b)+' صفحة</s></button>';
         } else {
           h += '<div class="tile y soon"><div class="g">•</div><b>'+esc(t)+'</b><s>قريب</s></div>';
         }
       });
       Object.keys(done).forEach(function(t){
         var b=done[t];
-        h += '<button class="tile '+b.cls+'" onclick="location.hash=\'#/b/'+b.id+'\'"><div class="g">'+b.icon+'</div><b>'+esc(b.title)+'</b><s>'+b.files.length+' صفحة</s></button>';
+        h += '<button class="tile '+b.cls+'" onclick="location.hash=\'#/b/'+b.id+'\'"><div class="g">'+b.icon+'</div><b>'+esc(b.title)+'</b><s>'+pageCount(b)+' صفحة</s></button>';
       });
       h += '</div>';
     }
@@ -95,7 +99,7 @@
     var b = book(id); if(!b) return home();
     var p = prog();
     var h = '<div class="main"><div class="crumb">'+esc(grade(b.grade).name)+' ‹ '+esc(b.title)+'</div><div class="big">'+esc(b.term)+'</div>';
-    h += '<div class="sec"><h3>الدروس</h3><span>'+b.files.length+' صفحة</span></div>';
+    h += '<div class="sec"><h3>الدروس</h3><span>'+pageCount(b)+' صفحة</span></div>';
     h += b.files.map(function(f,i){
       var done = p[b.id+'/'+f];
       return '<button class="lesson" onclick="location.hash=\'#/l/'+b.id+'/'+f+'\'"><div class="play">'+(done?'✓':'▶')+'</div>'+
@@ -141,7 +145,7 @@
     var h = '<div class="main"><div class="big">المنهج</div>';
     C.books.forEach(function(b){
       h += '<button class="row" style="margin-top:10px" onclick="location.hash=\'#/b/'+b.id+'\'"><div class="g '+b.cls+'">'+b.icon+'</div>'+
-           '<div style="flex:1"><b>'+esc(b.title)+'</b><s>'+esc(grade(b.grade).name)+' · '+b.files.length+' صفحة</s></div><div class="chev">‹</div></button>';
+           '<div style="flex:1"><b>'+esc(b.title)+'</b><s>'+esc(grade(b.grade).name)+' · '+pageCount(b)+' صفحة</s></div><div class="chev">‹</div></button>';
     });
     h += '</div>';
     wrap(top('المنهج')+h, '#/curriculum');
