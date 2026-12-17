@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#FF7A18">
+<title>دليل السن — Miss Nour</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="mn.css">
+</head>
+<body>
+<div class="mn-app">
+
+  <header class="mn-head">
+    <div class="mn-logo">ن</div>
+    <div class="mn-head-txt">
+      <div class="mn-title">Miss Nour</div>
+      <div class="mn-sub">المنصة الأولى لكل طالب</div>
+    </div>
+    <button class="mn-icon-btn" onclick="if(history.length>1)history.back();else location.href='index.html'" aria-label="رجوع">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>
+    </button>
+  </header>
+
+  <div class="mn-crumbs">الرئيسية / دليل السن</div>
+  <h1 class="mn-h1">دليل السن</h1>
+  <p class="mn-lead">إيه اللي طفلك بيعمله وبيتعلمه في كل سن — كل معلومة هنا ليها مصدر مكتوب تحتها.</p>
+
+  <div class="mn-note">
+    المهارات دي إرشادية: حسب مركز السيطرة على الأمراض (CDC) هي حاجات <b>معظم الأطفال</b> (٧٥٪ أو أكتر) بيعملوها في السن ده — يعني طفل واحد من كل أربعة ممكن يتأخر شوية وعادي. لو حاجة مقلقاك، اسأل طبيب الأطفال أو المدرسة.
+  </div>
+
+  <div class="mn-sec">اختار السن <small>٥ مراحل</small></div>
+  <div class="mn-chips" id="bands"></div>
+  <div id="bands-wrap"></div>
+
+  <div class="mn-sec">المصادر <small>كلها مفتوحة ومجانية</small></div>
+  <div class="mn-list" style="padding-bottom:8px">
+    <a class="mn-row" href="https://www.cdc.gov/act-early/milestones/index.html" target="_blank" rel="noopener">
+      <span class="mn-ico">C</span>
+      <span class="mn-row-b"><span class="mn-row-t">CDC — مراحل نمو الطفل</span><span class="mn-row-d">قوائم المهارات الرسمية من ٣ لـ٥ سنين، وأدوات متابعة مجانية.</span><span class="mn-tag">مرجع أساسي</span></span>
+    </a>
+    <a class="mn-row" href="https://www.readingrockets.org/reading-101/how-children-learn-read/typical-reading-development" target="_blank" rel="noopener">
+      <span class="mn-ico">R</span>
+      <span class="mn-row-b"><span class="mn-row-t">Reading Rockets — تطور القراءة الطبيعي</span><span class="mn-row-d">مراحل تعلّم القراءة من قبل الروضة لحد الثانوي.</span><span class="mn-tag">قراءة</span></span>
+    </a>
+    <a class="mn-row" href="https://www.cdc.gov/child-development/positive-parenting-tips/young-teens-12-14-years.html" target="_blank" rel="noopener">
+      <span class="mn-ico">C</span>
+      <span class="mn-row-b"><span class="mn-row-t">CDC — نصائح تربية للمراهق الصغير (١٢–١٤)</span><span class="mn-row-d">التغيرات الجسمية والاجتماعية في أول المراهقة.</span><span class="mn-tag">١١+</span></span>
+    </a>
+  </div>
+
+  <div class="mn-foot">دليل السن — منصة Miss Nour · آخر مراجعة للمصادر: ١٧ ديسمبر ٢٠٢٦</div>
+
+  <nav class="mn-nav">
+    <a href="index.html"><span class="nv"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/></svg></span>الرئيسية</a>
+    <a href="kg.html"><span class="nv"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h7a3 3 0 0 1 3 3v13a2.5 2.5 0 0 0-2.5-2.5H4z"/><path d="M20 4h-3a3 3 0 0 0-3 3v13a2.5 2.5 0 0 1 2.5-2.5H20z"/></svg></span>المنهج</a>
+    <a href="library.html"><span class="nv"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H9v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M12 4h3.5A1.5 1.5 0 0 1 17 5.5v13a1.5 1.5 0 0 1-1.5 1.5H12z"/><path d="M19 4.6l1.6 15"/></svg></span>المكتبة</a>
+    <a href="age-guide.html" class="on"><span class="nv"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="3.2"/><path d="M5.5 20c.6-3.6 3.2-5.6 6.5-5.6s5.9 2 6.5 5.6"/></svg></span>دليل السن</a>
+    <a href="index.html"><span class="nv"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="12" rx="4"/><path d="M12 3v4"/><circle cx="9" cy="13" r="1.2" fill="currentColor" stroke="none"/><circle cx="15" cy="13" r="1.2" fill="currentColor" stroke="none"/></svg></span>المساعد</a>
+  </nav>
+</div>
+
+<script>
+var CDC3 = {t:'CDC — Milestones by 3 Years', u:'https://www.cdc.gov/act-early/milestones/3-years.html'};
+var CDC4 = {t:'CDC — Milestones by 4 Years', u:'https://www.cdc.gov/act-early/milestones/4-years.html'};
+var CDC5 = {t:'CDC — Milestones by 5 Years', u:'https://www.cdc.gov/act-early/milestones/5-years.html'};
+var RRK  = {t:'Reading Rockets — Literacy Accomplishments: Kindergarten', u:'https://www.readingrockets.org/topics/developmental-milestones/articles/literacy-accomplishments-kindergarten'};
+var RR3  = {t:'Reading Rockets — Literacy Accomplishments: Grade 3', u:'https://www.readingrockets.org/topics/developmental-milestones/articles/literacy-accomplishments-grade-3'};
+var RRT  = {t:'Reading Rockets — Typical Reading Development', u:'https://www.readingrockets.org/reading-101/how-children-learn-read/typical-reading-development'};
+var CDC12= {t:'CDC — Positive Parenting Tips: Young Teens (12–14)', u:'https://www.cdc.gov/child-development/positive-parenting-tips/young-teens-12-14-years.html'};
+
+var BANDS = [
+  { id:'b34', label:'٣–٤ سنين', title:'من ٣ لـ٤ سنين', age:'الحضانة',
+    d:[
+      {n:'الكلام واللغة', l:[
+        'بيتكلم معاك في حوار رايح جاي على الأقل دورين.',
+        'بيسأل «مين، إيه، فين، ليه؟».',
+        'بيقول اسمه الأول لما تسأله، وبيوصف اللي بيحصل في الصورة.',
+        'وعند ٤ سنين: جُمل من ٤ كلمات وأكتر، وبيقول كلمات من أغنية أو قصة، وبيحكي حاجة حصلت في يومه.'
+      ]},
+      {n:'التفكير والتعلم', l:[
+        'بيرسم دايرة لما توريه إزاي.',
+        'بيعرف إن الحاجة السخنة خطر لما تحذّره.',
+        'وعند ٤ سنين: بيسمي شوية ألوان، وبيقول اللي جاي في قصة يعرفها، ويرسم إنسان بـ٣ أجزاء.'
+      ]},
+      {n:'التواصل الاجتماعي', l:[
+        'بيهدى في أقل من ١٠ دقايق بعد ما تسيبه (مثلاً عند باب الحضانة).',
+        'بيلاحظ الأطفال التانيين وبيشاركهم اللعب.',
+        'وعند ٤ سنين: بيتخيل شخصية في اللعب، وبيطلب يلعب مع أطفال، وبيواسي اللي زعلان، وبيحب يساعد.'
+      ]},
+      {n:'الحركة والاستقلال', l:[
+        'بينظم خرز في خيط، ويلبس بعض هدومه لوحده، وياكل بشوكة.',
+        'وعند ٤ سنين: بيمسك كرة كبيرة، وبيصب مية، ويفك أزرار، ويمسك القلم بين الصوابع مش بقبضة.'
+      ]}
+    ],
+    home:['اطلب منه يسمّي ٣ حاجات في أوضة المطبخ وهو بيحكي — ده بيبني الكلام والملاحظة.','لعب الأدوار: «انت الدكتور وأنا العيان» — بيبني الخيال واللغة في نفس الوقت.'],
+    s:[CDC3, CDC4]
+  },
+  { id:'b56', label:'٥–٦ سنين', title:'من ٥ لـ٦ سنين', age:'كي جي ٢ / أولى',
+    d:[
+      {n:'الحساب', l:['بيعد لحد ١٠.','بيسمي شوية أرقام من ١ لـ٥ لما تشاور عليها.','بيستخدم كلمات وقت: «امبارح، بكرة، الصبح، بالليل».']},
+      {n:'القراءة والكتابة', l:[
+        'بيسمي شوية حروف لما تشاور عليها، وبيكتب شوية حروف من اسمه.',
+        'بيعرف أجزاء الكتاب ووظايفها، ويسمي الحروف الكبيرة والصغيرة.',
+        'بيفهم إن ترتيب الحروف في الكلمة بيعبّر عن ترتيب الأصوات (ده أساس القراءة).',
+        'بيقرأ شوية كلمات شائعة بالشكل، وبيحكي القصة تاني، وبيتوقع اللي جاي من الصور.'
+      ]},
+      {n:'الكلام والاجتماعي', l:[
+        'بيحكي قصة بحادثتين على الأقل، ويرد على أسئلة عن قصة سمعها.',
+        'بيكمّل حوار أكتر من ٣ تبادلات، وبيعرف قوافي بسيطة.',
+        'بيتبع القواعد ودوره في اللعب، وبيغني ويرقص، وبيعمل شغل بسيط في البيت.'
+      ]},
+      {n:'التركيز والحركة', l:['بيقعد مركّز من ٥ لـ١٠ دقايق في نشاط (من غير شاشة).','بيشد زراير، وينط على رجل واحدة.']}
+    ],
+    home:['اقرا له قصة واسأله: «إيه اللي هيحصل بعد كده؟» — ده أهم تمرين للقراءة قبل المدرسة.','خليه يعدّ الحاجات الحقيقية: ملاعق السفرة، درجات السلم، عربيات الشارع.'],
+    s:[CDC5, RRK]
+  },
+  { id:'b78', label:'٧–٨ سنين', title:'من ٧ لـ٨ سنين', age:'تانية وتالتة ابتدائي',
+    d:[
+      {n:'القراءة', l:[
+        'بيقرا بصوت عالي بطلاقة وفهم لنص مناسب لسنه.',
+        'بيستخدم معرفة الحروف والأصوات عشان يفك الكلمات الجديدة.',
+        'بيقرا قصص أطول وكتب فصول لوحده.',
+        'بيحدد الكلمة اللي بتعمله مشكلة في الفهم، ويلخص الأفكار الرئيسية.'
+      ]},
+      {n:'الفهم والتحليل', l:[
+        'بيناقش موضوع القصة أو الرسالة اللي وراها.',
+        'بيسأل «كيف؟ ليه؟ وماذا لو؟» في النصوص المعلوماتية.',
+        'بيفرّق بين السبب والنتيجة، وبين الرأي والحقيقة.'
+      ]},
+      {n:'الكتابة', l:['بيهجّي كلمات درسها صح في كتابته.','بيبدأ يستخدم وصف وتشبيهات في كتابته.']}
+    ],
+    home:['خليه يلخص لك صفحة قراها في ٣ جُمل — التلخيص هو المهارة اللي بتفرق في السن ده.','اسأله «ليه؟» على أي حاجة بيقراها (إعلان، خبر، قصة) — ده بيربّي الفهم مش الحفظ.'],
+    s:[RR3]
+  },
+  { id:'b910', label:'٩–١٠ سنين', title:'من ٩ لـ١٠ سنين', age:'رابعة وخامسة ابتدائي',
+    d:[
+      {n:'التحول الأهم في السن ده', l:[
+        'من الروضة لتالتة الطفل «بيتعلم يقرا». من رابعة وطالع بيبقى «بيقرا عشان يتعلم».',
+        'في السن ده بيبدأ يستخدم القراءة كأداة للتعلم في مواد زي التاريخ والعلوم.',
+        'نمو القراءة بقى في الفهم الأعلى (الاستنتاج والربط) مش في فك الكلمات.'
+      ]},
+      {n:'يعني إيه في البيت', l:[
+        'القراءة مش «حصة» — هي الطريقة اللي بيذاكر بيها أي مادة.',
+        'اللي بيتحسن بالفهم أكتر من السرعة: إنه يسأل، يربط، ويستنتج.',
+        'الطفل اللي لسه بيتعب في فك الكلمات محتاج تدريب إضافي، مش عقاب.'
+      ]}
+    ],
+    home:['خليه يقرا موضوع في العلوم ويشرحه لك بصوته كأنه مدرس — ده أقوى تمرين «قراءة عشان أتعلم».','اسأله: إيه السبب؟ وإيه الدليل؟ — نفس الأسئلة اللي بيحتاجها في الامتحان.'],
+    s:[RRT]
+  },
+  { id:'b1112', label:'١١–١٢ سنين', title:'من ١١ لـ١٢ سنة', age:'أولى إعدادي',
+    d:[
+      {n:'الجسم والبلوغ', l:['تبدأ تغيرات البلوغ: تغيّر الصوت ونمو الشعر عند الولاد، ونمو الجسم والدورة عند البنات.','بيبقى عنده قلق من التغيرات دي ومن نظرة الناس له.']},
+      {n:'التفكير', l:['قدرة أكبر على التفكير المركّب.','قدرة أحسن على التعبير عن مشاعره بالكلام.','ضغط أكبر من الدراسة الأصعب.']},
+      {n:'الاجتماعي', l:['استقلال أكتر في اختيار الأصحاب والأنشطة، وتأثير أكبر للمجموعة.','تقلبات مزاج أكتر، واهتمام أكبر بشكل الجسم واللبس.','الأهل لسه مهمين جدًا في السن ده — حتى لو شكله بيتنحى.']}
+    ],
+    home:['خليه يشرح لك حاجة هو شاطر فيها — الاستقلال بيتبني بالكلام مش بالخناق.','اسأله عن أصحابه بالاسم، من غير تحقيق — ده بيخليك أول واحد يعرف لو حصل حاجة.'],
+    s:[CDC12]
+  }
+];
+
+var chips = document.getElementById('bands'), wrap = document.getElementById('bands-wrap');
+function bandHTML(b){
+  var h = '<div class="mn-band" id="'+b.id+'"><h3>'+b.title+'</h3><div class="age">'+b.age+'</div>';
+  b.d.forEach(function(dom){
+    h += '<div class="mn-domain">'+dom.n+'</div><ul>';
+    dom.l.forEach(function(x){ h += '<li>'+x+'</li>'; });
+    h += '</ul>';
+  });
+  h += '<div class="mn-domain">نشاط في البيت (من المنصة)</div><ul>';
+  b.home.forEach(function(x){ h += '<li>'+x+'</li>'; });
+  h += '</ul><div class="srcs">';
+  b.s.forEach(function(s){ h += '<a class="mn-src" href="'+s.u+'" target="_blank" rel="noopener">🔗 '+s.t+'</a>'; });
+  h += '</div></div>';
+  return h;
+}
+BANDS.forEach(function(b){
+  var c = document.createElement('button');
+  c.className = 'mn-chip'; c.textContent = b.label;
+  c.onclick = function(){
+    document.querySelectorAll('#bands .mn-chip').forEach(function(x){ x.classList.remove('on'); });
+    c.classList.add('on');
+    var el = document.getElementById(b.id);
+    el.scrollIntoView({behavior:'smooth', block:'start'});
+  };
+  chips.appendChild(c);
+});
+wrap.innerHTML = BANDS.map(bandHTML).join('');
+</script>
+</body>
+</html>
