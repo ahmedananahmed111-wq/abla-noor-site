@@ -134,13 +134,15 @@
     h += '<img class="stage" id="pg" src="'+base+'.webp" alt="'+esc(pageNo(fid))+'" onerror="this.style.display=\'none\';var n=document.getElementById(\'miss\');if(n)n.style.display=\'block\';">';
     h += '<div id="miss" class="empty" style="display:none">الصفحة دي لسه بتترفع.<br>جرّب درس تاني دلوقتي.</div>';
     h += '<div class="audio"><button class="pl" id="pp">▶</button><div class="tr"><i id="tr"></i></div><div style="font-size:11px;font-weight:800;color:#8A7566" id="tm">00:00</div></div>';
-    h += '<audio id="au" preload="metadata" src="'+base+'.mp3"></audio>';
+    var _muted=(b.noAudio||[]).indexOf(fid)>=0;
+    h += _muted ? '<audio id="au" preload="none"></audio>' : '<audio id="au" preload="metadata" src="'+base+'.mp3"></audio>';
     h += '<div class="navrow"><button id="pv" '+(i<=0?'disabled':'')+'>› السابق</button><button id="nx" '+(i>=_pl.length-1?'disabled':'')+'>التالي ‹</button></div></div>';
     wrap(top(b.title, pageNo(fid), '#/b/'+b.id)+h, '#/curriculum');
     mark(b.id+'/'+fid);
     var au=document.getElementById('au'), pp=document.getElementById('pp'), tr=document.getElementById('tr'), tm=document.getElementById('tm');
     function fmt(t){ t=Math.floor(t||0); return ('0'+Math.floor(t/60)).slice(-2)+':'+('0'+(t%60)).slice(-2); }
-    pp.onclick=function(){ if(au.paused){ au.play(); pp.textContent='❚❚'; } else { au.pause(); pp.textContent='▶'; } };
+    pp.onclick=function(){ if(_muted) return; if(au.paused){ au.play(); pp.textContent='❚❚'; } else { au.pause(); pp.textContent='▶'; } };
+    if(_muted){ pp.style.opacity='.35'; pp.textContent='▶'; tm.textContent='الصوت بيتحدّث'; }
     au.ontimeupdate=function(){ if(au.duration) tr.style.width=(au.currentTime/au.duration*100)+'%'; tm.textContent=fmt(au.currentTime); };
     var pg=document.getElementById('pg');
     var cues=[], curCard=null;
