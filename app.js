@@ -173,6 +173,13 @@
       }
       if(onCard){ showBase(); }
     };
+    au.ontimeupdate=function(){
+      if(au.duration) tr.style.width=(au.currentTime/au.duration*100)+'%';
+      tm.textContent=fmt(au.currentTime);
+      if(!onCard && cards.length && au.duration && au.paused && au.currentTime>=au.duration-0.4){
+        var f=cards[cardIdx % cards.length]; cardIdx++; showCard(f);
+      }
+    };
     var _alts=[base+'.mp3'];
     if(/[a-z]$/.test(fid)) _alts.push(base.replace(/[a-z]$/,'')+'.mp3');
     var _ai=0;
