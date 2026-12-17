@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#FF7A18">
-<title>كي جي 1 و2 — Miss Nour</title>
+<title>كي جي ١ و٢ — Miss Nour</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
@@ -26,14 +26,14 @@
   </header>
 
   <div class="mn-crumbs">الرئيسية / المنهج / كي جي</div>
-  <h1 class="mn-h1">مرحلة الحضانة — كي جي 1 وكي جي 2</h1>
+  <h1 class="mn-h1">مرحلة الحضانة — كي جي ١ وكي جي ٢</h1>
   <p class="mn-lead">حروف وأرقام وألوان وأشكال ومفردات. دوس على أي كارت تسمع الصوت وتشوف الصورة.</p>
 
   <div class="mn-chips" id="stageChips"></div>
   <div class="mn-chips" id="secChips"></div>
 
   <div class="mn-prog">
-    <span id="ptext">0 من 0</span>
+    <span id="ptext">٠ من ٠</span>
     <div class="mn-bar"><i id="pbar"></i></div>
     <button class="mn-chip" id="playAll" style="padding:6px 12px;font-size:12.5px">▶ اسمع الكل</button>
   </div>
@@ -54,7 +54,7 @@
 <div class="mn-sheet" id="sheet" aria-hidden="true">
   <div class="mn-panel" role="dialog" aria-modal="true" aria-label="كارت">
     <div class="mn-panel-top">
-      <b id="pos">1 / 1</b>
+      <b id="pos">١ / ١</b>
       <button class="mn-x" id="close" aria-label="إغلاق">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
       </button>
@@ -88,7 +88,7 @@
 
   var $ = function(id){ return document.getElementById(id); };
   function save(){ try{ localStorage.setItem(store, JSON.stringify(done)); }catch(e){} }
-  function arNum(n){ return String(n).replace(/\d/g, function(d){ return '0123456789'[+d]; }); }
+  function arNum(n){ return String(n); }
 
   function renderChips(){
     var sc = $('stageChips'); sc.innerHTML = '';
