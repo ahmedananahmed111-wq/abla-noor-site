@@ -49,7 +49,7 @@
   function home(){
     var p = prog(), last = Object.keys(p).sort(function(a,b){return p[b]-p[a];})[0];
     var h = '<div class="main">';
-    h += '<div class="hero"><h2>أهلاً بيك يا بطل</h2><p>'+(last?('كمّل من حيث وقفت — '+esc(pageNo(last.split('/')[1]))):'اختار صفك وابدأ من أول درس')+'</p>';
+    h += '<div class="hero"><h2>أهلاً بيك يا بطل</h2><p>'+(last?('كمّل من حيث وقفت — '+esc(pageNo(last.split('/')[1], book(last.split('/')[0])))):'اختار صفك وابدأ من أول درس')+'</p>';
     if(last) h += '<div class="bar"><i style="width:'+Math.round(progPct(last))+'%"></i></div>';
     h += '<button class="btn" onclick="location.hash=\''+(last?('#/l/'+last):'#/curriculum')+'\'">'+(last?'كمّل الدرس':'ابدأ من هنا')+'</button></div>';
     h += '<div class="sec"><h3>اختار مرحلتك</h3><span>'+C.stages.length+' مراحل</span></div><div class="grid">';
@@ -119,7 +119,7 @@
     h += _pv.map(function(f,i){
       var done = p[b.id+'/'+f];
       return '<button class="lesson" onclick="location.hash=\'#/l/'+b.id+'/'+f+'\'"><div class="play">'+(done?'✓':'▶')+'</div>'+
-             '<div style="flex:1"><b>'+esc(pageNo(f))+'</b><s>'+(done?'اتفرجت عليه':'لسه')+'</s></div><s>'+(i+1)+'</s></button>';
+             '<div style="flex:1"><b>'+esc(pageNo(f, b))+'</b><s>'+(done?'اتفرجت عليه':'لسه')+'</s></div><s>'+(i+1)+'</s></button>';
     }).join('');
     h += '<div class="navrow" style="margin-top:14px"><button onclick="location.hash=\'#/summary/'+b.id+'\'">الملخصات</button></div></div>';
     wrap(top(b.title, grade(b.grade).name, '#/g/'+b.grade)+h, '#/curriculum');
@@ -130,14 +130,14 @@
     var _pl = pageIds(b); var i = _pl.indexOf(fid); if(i<0) i=0;
     var base = 'media/'+b.id+'/'+fid;
     app.classList.add('player');
-    var h = '<div class="main"><div class="crumb">'+esc(b.title)+' ‹ '+esc(pageNo(fid))+'</div>';
-    h += '<img class="stage" id="pg" src="'+base+'.webp" alt="'+esc(pageNo(fid))+'" onerror="this.style.display=\'none\';var n=document.getElementById(\'miss\');if(n)n.style.display=\'block\';">';
+    var h = '<div class="main"><div class="crumb">'+esc(b.title)+' ‹ '+esc(pageNo(fid, b))+'</div>';
+    h += '<img class="stage" id="pg" src="'+base+'.webp" alt="'+esc(pageNo(fid, b))+'" onerror="this.style.display=\'none\';var n=document.getElementById(\'miss\');if(n)n.style.display=\'block\';">';
     h += '<div id="miss" class="empty" style="display:none">الصفحة دي لسه بتترفع.<br>جرّب درس تاني دلوقتي.</div>';
     h += '<div class="audio"><button class="pl" id="pp">▶</button><div class="tr"><i id="tr"></i></div><div style="font-size:11px;font-weight:800;color:#8A7566" id="tm">00:00</div></div>';
     var _muted=(b.noAudio||[]).indexOf(fid)>=0;
     h += _muted ? '<audio id="au" preload="none"></audio>' : '<audio id="au" preload="metadata" src="'+base+'.mp3"></audio>';
     h += '<div class="navrow"><button id="pv" '+(i<=0?'disabled':'')+'>› السابق</button><button id="nx" '+(i>=_pl.length-1?'disabled':'')+'>التالي ‹</button></div></div>';
-    wrap(top(b.title, pageNo(fid), '#/b/'+b.id)+h, '#/curriculum');
+    wrap(top(b.title, pageNo(fid, b), '#/b/'+b.id)+h, '#/curriculum');
     mark(b.id+'/'+fid);
     var au=document.getElementById('au'), pp=document.getElementById('pp'), tr=document.getElementById('tr'), tm=document.getElementById('tm');
     function fmt(t){ t=Math.floor(t||0); return ('0'+Math.floor(t/60)).slice(-2)+':'+('0'+(t%60)).slice(-2); }
@@ -202,7 +202,7 @@
     var p=prog(), keys=Object.keys(p);
     var h='<div class="main"><div class="big">تقدّمي</div>';
     h += keys.length ? ('<div class="sec"><h3>دروس اتفرجت عليها</h3><span>'+keys.length+'</span></div>'+
-      keys.map(function(k){ var s=k.split('/'); var b=book(s[0]); return '<div class="row"><div class="g '+(b?b.cls:'y')+'">'+(b?b.icon:'•')+'</div><div style="flex:1"><b>'+esc(b?b.title:s[0])+'</b><s>'+esc(pageNo(s[1]))+'</s></div></div>'; }).join(''))
+      keys.map(function(k){ var s=k.split('/'); var b=book(s[0]); return '<div class="row"><div class="g '+(b?b.cls:'y')+'">'+(b?b.icon:'•')+'</div><div style="flex:1"><b>'+esc(b?b.title:s[0])+'</b><s>'+esc(pageNo(s[1], b))+'</s></div></div>'; }).join(''))
       : '<div class="empty">لسه مفتحتش أي درس.<br>ابدأ من المنهج.</div>';
     h+='</div>';
     wrap(top('تقدّمي')+h, '#/progress');
