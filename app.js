@@ -150,6 +150,7 @@
         var mm=f.match(/p(\d{3})(b\d*)$/); if(!mm||mm[1]!==m[1]) return;
         cards.push(f);
       });
+      if(b.cards===false) return;
       cards.sort(function(x,y){ var g=function(s){var t=s.match(/b(\d*)$/); return t&&t[1]?parseInt(t[1],10):1;}; return g(x)-g(y); });
     })();
     function showBase(){
