@@ -145,7 +145,7 @@
     var pg=document.getElementById('pg');
     var cues=[], curCard=null;
     (function(){
-      if(b.cards===false && !/[?&]cards=on/.test(location.search)) return;
+      if(b.cards===false) return;
       var m=fid.match(/p(\d{3})/); if(!m) return;
       var cc=b.cues||{};
       (b.files||[]).forEach(function(f){
