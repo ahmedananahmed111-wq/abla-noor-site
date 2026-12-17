@@ -24,6 +24,13 @@
     });
     return out;
   }
+  function progPct(last){
+    try{
+      var p=prog(); var k=Object.keys(p).length; var tot=0;
+      (C.books||[]).forEach(function(b){ tot += pageIds(b).length; });
+      return tot? Math.max(4, Math.min(100, Math.round(k/tot*100))) : 0;
+    }catch(e){ return 0; }
+  }
   function top(title, sub, back){
     return '<div class="top">'+
       (back?'<button class="ib" onclick="location.hash=\''+back+'\'">›</button>':'<div class="logo"><img src="nour.jpg" alt=""></div>')+
@@ -43,8 +50,8 @@
     var p = prog(), last = Object.keys(p).sort(function(a,b){return p[b]-p[a];})[0];
     var h = '<div class="main">';
     h += '<div class="hero"><h2>أهلاً بيك يا بطل</h2><p>'+(last?('كمّل من حيث وقفت — '+esc(pageNo(last.split('/')[1]))):'اختار صفك وابدأ من أول درس')+'</p>';
-    h += '<div class="bar"><i style="width:'+(last?45:8)+'%"></i></div>';
-    h += '<button class="btn" onclick="location.hash=\''+(last?('#/l/'+last):'#/curriculum')+'\'">'+(last?'كمّل الدرس':'ابدأ دلوقتي')+'</button></div>';
+    if(last) h += '<div class="bar"><i style="width:'+Math.round(progPct(last))+'%"></i></div>';
+    h += '<button class="btn" onclick="location.hash=\''+(last?('#/l/'+last):'#/curriculum')+'\'">'+(last?'كمّل الدرس':'ابدأ من هنا')+'</button></div>';
     h += '<div class="sec"><h3>اختار مرحلتك</h3><span>'+C.stages.length+' مراحل</span></div><div class="grid">';
     C.stages.forEach(function(s){
       var n = C.grades.filter(function(g){return g.stage===s.id;}).length;
