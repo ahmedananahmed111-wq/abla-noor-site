@@ -142,11 +142,42 @@
     function fmt(t){ t=Math.floor(t||0); return ('0'+Math.floor(t/60)).slice(-2)+':'+('0'+(t%60)).slice(-2); }
     pp.onclick=function(){ if(au.paused){ au.play(); pp.textContent='❚❚'; } else { au.pause(); pp.textContent='▶'; } };
     au.ontimeupdate=function(){ if(au.duration) tr.style.width=(au.currentTime/au.duration*100)+'%'; tm.textContent=fmt(au.currentTime); };
-    au.onended=function(){ pp.textContent='▶'; };
+    var pg=document.getElementById('pg');
+    var cards=[], cardIdx=0, onCard=false, cardTimer=null;
+    (function(){
+      var m=fid.match(/p(\d{3})/); if(!m) return;
+      (b.files||[]).forEach(function(f){
+        var mm=f.match(/p(\d{3})(b\d*)$/); if(!mm||mm[1]!==m[1]) return;
+        cards.push(f);
+      });
+      cards.sort(function(x,y){ var g=function(s){var t=s.match(/b(\d*)$/); return t&&t[1]?parseInt(t[1],10):1;}; return g(x)-g(y); });
+    })();
+    function showBase(){
+      onCard=false; if(cardTimer){ clearTimeout(cardTimer); cardTimer=null; }
+      if(pg){ pg.style.display=''; pg.src=base+'.webp'; }
+      au.src=base+'.mp3'; au.load(); tr.style.width='0%'; tm.textContent='00:00';
+    }
+    function showCard(f){
+      onCard=true; if(cardTimer){ clearTimeout(cardTimer); cardTimer=null; }
+      if(pg){ pg.style.display=''; pg.src='media/'+b.id+'/'+f+'.webp'; }
+      tr.style.width='0%';
+      au.src='media/'+b.id+'/'+f+'.mp3'; au.load();
+      var pr=au.play(); if(pr&&pr.catch) pr.catch(function(){});
+      cardTimer=setTimeout(function(){ if(onCard) showBase(); }, 8000);
+    }
+    au.onended=function(){
+      pp.textContent='▶';
+      if(!onCard && cards.length){
+        var f=cards[cardIdx % cards.length]; cardIdx++;
+        showCard(f); return;
+      }
+      if(onCard){ showBase(); }
+    };
     var _alts=[base+'.mp3'];
     if(/[a-z]$/.test(fid)) _alts.push(base.replace(/[a-z]$/,'')+'.mp3');
     var _ai=0;
     au.onerror=function(){
+      if(onCard){ if(cardTimer){ clearTimeout(cardTimer); cardTimer=null; } cardTimer=setTimeout(function(){ if(onCard) showBase(); }, 8000); return; }
       _ai++;
       if(_ai<_alts.length){ au.src=_alts[_ai]; au.load(); tm.textContent=''; }
       else { tm.textContent='الصوت مش متاح'; }
