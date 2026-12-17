@@ -31,7 +31,7 @@ window.CATALOG = {
   books: [
     { id:"g2-mar-t1", grade:"g2", title:"رياضيات — عربي",     icon:"ر", cls:"o",
       folder:"nour-g2-mar-t1", prefix:"mar", term:"الترم الأول",
-      files:['mar-p002a', 'mar-p002b', 'mar-p003a', 'mar-p003b', 'mar-p004a', 'mar-p004b', 'mar-p005a', 'mar-p005b', 'mar-p006a', 'mar-p006b', 'mar-p007a', 'mar-p007b', 'mar-p008a', 'mar-p008b', 'mar-p009a', 'mar-p009b', 'mar-p010a', 'mar-p010b', 'mar-p011a', 'mar-p011b'] },
+      files:['mar-p006a', 'mar-p006b', 'mar-p007a', 'mar-p007b', 'mar-p008a', 'mar-p008b', 'mar-p009a', 'mar-p009b', 'mar-p010a', 'mar-p010b', 'mar-p011a', 'mar-p011b', 'mar-p012a', 'mar-p012b', 'mar-p013a', 'mar-p013b', 'mar-p014a', 'mar-p014b', 'mar-p015a', 'mar-p015b', 'mar-p016a', 'mar-p016b'] },
     { id:"g2-isl-t1", grade:"g2", title:"التربية الإسلامية",   icon:"د", cls:"g2",
       folder:"nour-g2-isl-t1", prefix:"isl", term:"الترم الأول",
       files:[] },
