@@ -128,9 +128,12 @@
     var b = book(bid); if(!b) return home();
     var _pl = pageIds(b); var i = _pl.indexOf(fid); if(i<0) i=0;
     var base = 'media/'+b.id+'/'+fid;
+    var imgfid = fid;
+    if(b.cleanB && /b\d*$/.test(fid) && (b.cleanBExcept||[]).indexOf(fid)<0){ var _a=fid.replace(/b\d*$/,'a'); if((b.files||[]).indexOf(_a)>=0) imgfid=_a; }
+    var imgbase = 'media/'+b.id+'/'+imgfid;
     app.classList.add('player');
     var h = '<div class="main"><div class="crumb">'+esc(b.title)+' ‹ '+esc(pageNo(fid, b))+'</div>';
-    h += '<img class="stage" id="pg" src="'+base+'.webp" alt="'+esc(pageNo(fid, b))+'" onerror="this.style.display=\'none\';var n=document.getElementById(\'miss\');if(n)n.style.display=\'block\';">';
+    h += '<img class="stage" id="pg" src="'+imgbase+'.webp" alt="'+esc(pageNo(fid, b))+'" onerror="this.style.display=\'none\';var n=document.getElementById(\'miss\');if(n)n.style.display=\'block\';">';
     h += '<div id="miss" class="empty" style="display:none">الصفحة دي لسه بتترفع.<br>جرّب درس تاني دلوقتي.</div>';
     h += '<div class="audio"><button class="pl" id="pp">▶</button><div class="tr"><i id="tr"></i></div><div style="font-size:11px;font-weight:800;color:#8A7566" id="tm">00:00</div></div>';
     var _muted=(b.noAudio||[]).indexOf(fid)>=0;
@@ -161,11 +164,11 @@
       if(!cues.length) return;
       var t=au.currentTime||0, hit=null;
       for(var k=0;k<cues.length;k++){ if(t>=cues[k].at && t<cues[k].end){ hit=cues[k].f; break; } }
-      if(hit!==curCard){ curCard=hit; setImg(hit ? ('media/'+b.id+'/'+hit+'.webp') : (base+'.webp')); }
+      if(hit!==curCard){ curCard=hit; setImg(hit ? ('media/'+b.id+'/'+hit+'.webp') : (imgbase+'.webp')); }
     }
     au.addEventListener('timeupdate', syncCard);
     au.addEventListener('seeked', syncCard);
-    au.onended=function(){ pp.textContent='▶'; if(curCard){ curCard=null; setImg(base+'.webp'); } };
+    au.onended=function(){ pp.textContent='▶'; if(curCard){ curCard=null; setImg(imgbase+'.webp'); } };
     var _alts=[base+'.mp3'];
     if(/[a-z]$/.test(fid)) _alts.push(base.replace(/[a-z]$/,'')+'.mp3');
     var _ai=0;
