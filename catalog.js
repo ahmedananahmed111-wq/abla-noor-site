@@ -8,13 +8,13 @@ window.CATALOG = {
   dua: "اللهم اغفر له وارحمه واجعل قبره روضة من رياض الجنان",
   stages: [
     { id:"kg",      name:"كي جي",   icon:"ك", cls:"p",  note:"حروف وأرقام" },
-    { id:"primary", name:"ابتدائي", icon:"ا", cls:"y",  note:"٦ صفوف" },
-    { id:"prep",    name:"إعدادي",  icon:"ع", cls:"b",  note:"٣ صفوف" },
-    { id:"sec",     name:"ثانوي",   icon:"ث", cls:"g2", note:"٣ صفوف" }
+    { id:"primary", name:"ابتدائي", icon:"ا", cls:"y",  note:"6 صفوف" },
+    { id:"prep",    name:"إعدادي",  icon:"ع", cls:"b",  note:"3 صفوف" },
+    { id:"sec",     name:"ثانوي",   icon:"ث", cls:"g2", note:"3 صفوف" }
   ],
   grades: [
-    { id:"kg1", stage:"kg", name:"كي جي ١", short:"كي جي ١" },
-    { id:"kg2", stage:"kg", name:"كي جي ٢", short:"كي جي ٢" },
+    { id:"kg1", stage:"kg", name:"كي جي 1", short:"كي جي 1" },
+    { id:"kg2", stage:"kg", name:"كي جي 2", short:"كي جي 2" },
     { id:"g1", stage:"primary", name:"الصف الأول الابتدائي",  short:"الأول"  },
     { id:"g2", stage:"primary", name:"الصف الثاني الابتدائي", short:"الثاني" },
     { id:"g3", stage:"primary", name:"الصف الثالث الابتدائي", short:"الثالث" },

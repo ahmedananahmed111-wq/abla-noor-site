@@ -9,7 +9,7 @@
   function booksOf(g){ return C.books.filter(function(b){return b.grade===g;}); }
   function pageNo(f){
     var m = f.match(/p(\d{3})/); var n = m ? parseInt(m[1],10) : 0;
-    var seg = /b$/.test(f) ? ' ب' : (/a$/.test(f) ? ' أ' : (/b2$/.test(f) ? ' ب٢' : (/b3$/.test(f) ? ' ب٣' : (/b4$/.test(f) ? ' ب٤' : (/b5$/.test(f) ? ' ب٥' : '')))));
+    var seg = /b$/.test(f) ? ' ب' : (/a$/.test(f) ? ' أ' : (/b2$/.test(f) ? ' ب2' : (/b3$/.test(f) ? ' ب3' : (/b4$/.test(f) ? ' ب4' : (/b5$/.test(f) ? ' ب5' : '')))));
     return 'صفحة ' + n + seg;
   }
   function pageCount(b){
@@ -41,7 +41,7 @@
     C.stages.forEach(function(s){
       var n = C.grades.filter(function(g){return g.stage===s.id;}).length;
       var act = s.id==='kg' ? "location.href='kg.html'" : "location.hash='#/s/"+s.id+"'";
-      h += '<button class="tile '+s.cls+'" onclick="'+act+'"><div class="g">'+s.icon+'</div><b>'+esc(s.name)+'</b><s>'+(s.id==='kg'?'٨٦ كارت':n+' صفوف')+'</s></button>';
+      h += '<button class="tile '+s.cls+'" onclick="'+act+'"><div class="g">'+s.icon+'</div><b>'+esc(s.name)+'</b><s>'+(s.id==='kg'?'86 كارت':n+' صفوف')+'</s></button>';
     });
     h += '</div>';
     h += '<div class="sec"><h3>مكتبة الطالب</h3><span>'+C.library.length+' مصادر</span></div>';
