@@ -9,7 +9,7 @@
   function booksOf(g){ return C.books.filter(function(b){return b.grade===g;}); }
   function pageNo(f){
     var m = f.match(/p(\d{3})/); var n = m ? parseInt(m[1],10) : 0;
-    var seg = /b$/.test(f) ? ' ب' : (/a$/.test(f) ? ' أ' : '');
+    var seg = /b$/.test(f) ? ' ب' : (/a$/.test(f) ? ' أ' : (/b2$/.test(f) ? ' ب٢' : (/b3$/.test(f) ? ' ب٣' : (/b4$/.test(f) ? ' ب٤' : (/b5$/.test(f) ? ' ب٥' : '')))));
     return 'صفحة ' + n + seg;
   }
   function pageCount(b){

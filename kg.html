@@ -95,7 +95,8 @@
     stages.forEach(function(s){
       var b = document.createElement('button');
       b.className = 'mn-chip' + (state.stage === s.id ? ' on' : '');
-      b.textContent = s.name + ' · ' + arNum(s.count) + ' كارت';
+      var _c = items.filter(function(i){ return i.stage === s.id; }).length;
+      b.textContent = s.name + ' · ' + arNum(_c) + ' كارت';
       b.onclick = function(){ state.stage = s.id; state.sec = 'all'; renderChips(); render(); };
       sc.appendChild(b);
     });
