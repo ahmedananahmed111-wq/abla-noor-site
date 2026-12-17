@@ -7,8 +7,9 @@
   function grade(id){ return C.grades.filter(function(g){return g.id===id;})[0]; }
   function book(id){ return C.books.filter(function(b){return b.id===id;})[0]; }
   function booksOf(g){ return C.books.filter(function(b){return b.grade===g;}); }
-  function pageNo(f){
+  function pageNo(f, bk){
     var m = f.match(/p(\d{3})/); var n = m ? parseInt(m[1],10) : 0;
+    if(bk && bk.numOffset) n = Math.max(1, n - bk.numOffset);
     var seg = /b$/.test(f) ? ' ب' : (/a$/.test(f) ? ' أ' : (/b2$/.test(f) ? ' ب2' : (/b3$/.test(f) ? ' ب3' : (/b4$/.test(f) ? ' ب4' : (/b5$/.test(f) ? ' ب5' : '')))));
     return 'صفحة ' + n + seg;
   }
@@ -60,9 +61,7 @@
     });
     h += '</div>';
     h += '<div class="sec"><h3>مكتبة الطالب</h3><span>'+C.library.length+' مصادر</span></div>';
-    h += C.library.slice(0,2).map(function(r){
-      return '<a class="res" href="'+r.url+'" target="_blank" rel="noopener"><div class="g '+r.cls+'">'+r.icon+'</div><div><b>'+esc(r.name)+'</b><s>'+esc(r.note)+'</s></div></a>';
-    }).join('');
+    h += '<button class="btn" onclick="location.hash=\'#/library\'">افتح مكتبة الطالب</button>';
     h += '<div class="dua"><div class="ph">۞</div><p>'+esc(C.dua)+'</p></div></div>';
     wrap(top(C.brand)+h, '#/');
   }
@@ -121,7 +120,7 @@
       return '<button class="lesson" onclick="location.hash=\'#/l/'+b.id+'/'+f+'\'"><div class="play">'+(done?'✓':'▶')+'</div>'+
              '<div style="flex:1"><b>'+esc(pageNo(f, b))+'</b><s>'+(done?'اتفرجت عليه':'لسه')+'</s></div><s>'+(i+1)+'</s></button>';
     }).join('');
-    h += '<div class="navrow" style="margin-top:14px"><button onclick="location.hash=\'#/summary/'+b.id+'\'">الملخصات</button></div></div>';
+    h += '</div>';
     wrap(top(b.title, grade(b.grade).name, '#/g/'+b.grade)+h, '#/curriculum');
   }
 
