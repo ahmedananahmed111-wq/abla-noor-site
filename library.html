@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#FF7A18">
+<title>مكتبة الطالب — Miss Nour</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="mn.css">
+</head>
+<body>
+<div class="mn-app">
+
+  <header class="mn-head">
+    <div class="mn-logo">ن</div>
+    <div class="mn-head-txt">
+      <div class="mn-title">Miss Nour</div>
+      <div class="mn-sub">المنصة الأولى لكل طالب</div>
+    </div>
+    <button class="mn-icon-btn" onclick="if(history.length>1)history.back();else location.href='index.html'" aria-label="رجوع">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>
+    </button>
+  </header>
+
+  <div class="mn-crumbs">الرئيسية / المكتبة</div>
+  <h1 class="mn-h1">مكتبة الطالب</h1>
+  <p class="mn-lead">مصادر تعليمية مجانية بنستخدمها فعلاً — كل لينك هنا اتفتح واتأكدنا إنه شغال.</p>
+
+  <div class="mn-chips" id="cats"></div>
+  <div class="mn-list" id="list"></div>
+
+  <div class="mn-note">
+    كل المصادر مجانية ومفتوحة من غير تسجيل، ما عدا مواقع قليلة بتطلب حساب مجاني عشان تحفظ تقدّمك (زي أكاديمية خان). مفيش أي لينك مدفوع هنا.
+  </div>
+
+  <div class="mn-sec">مصادر لأولياء الأمور <small>دليل السن مبني عليها</small></div>
+  <div class="mn-list" id="parents"></div>
+
+  <div class="mn-sec">مواقع رسمية بتفتح من نت مصر <small>سيرفراتنا برّه مش بتوصلها</small></div>
+  <div class="mn-list" style="padding-bottom:6px">
+    <a class="mn-row" href="https://www.ekb.eg" target="_blank" rel="noopener">
+      <span class="mn-ico">م</span>
+      <span class="mn-row-b"><span class="mn-row-t">بنك المعرفة المصري</span>
+      <span class="mn-row-d">المكتبة الرقمية الرسمية للدولة: مناهج وموسوعات ومحتوى لكل المراحل.</span>
+      <span class="mn-tag">موقع الدولة · بيتفتح من نت مصر</span></span>
+    </a>
+  </div>
+  <div class="mn-note">
+    بنك المعرفة موقع حكومي وبيحجب الاتصال الجاي من برّه مصر، فمقدرناش نفتحه من سيرفراتنا عشان نتأكد منه لحظة التسليم. جرّبه من موبايلك — لو مش فاتح عندك، قول لنا ونشيله.
+  </div>
+
+  <div class="mn-foot">آخر مراجعة للروابط: ١٧ ديسمبر ٢٠٢٦</div>
+
+  <nav class="mn-nav">
+    <a href="index.html"><span class="nv"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/></svg></span>الرئيسية</a>
+    <a href="kg.html"><span class="nv"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h7a3 3 0 0 1 3 3v13a2.5 2.5 0 0 0-2.5-2.5H4z"/><path d="M20 4h-3a3 3 0 0 0-3 3v13a2.5 2.5 0 0 1 2.5-2.5H20z"/></svg></span>المنهج</a>
+    <a href="library.html" class="on"><span class="nv"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H9v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M12 4h3.5A1.5 1.5 0 0 1 17 5.5v13a1.5 1.5 0 0 1-1.5 1.5H12z"/><path d="M19 4.6l1.6 15"/></svg></span>المكتبة</a>
+    <a href="age-guide.html"><span class="nv"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="3.2"/><path d="M5.5 20c.6-3.6 3.2-5.6 6.5-5.6s5.9 2 6.5 5.6"/></svg></span>دليل السن</a>
+    <a href="index.html"><span class="nv"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="16" height="12" rx="4"/><path d="M12 3v4"/><circle cx="9" cy="13" r="1.2" fill="currentColor" stroke="none"/><circle cx="15" cy="13" r="1.2" fill="currentColor" stroke="none"/></svg></span>المساعد</a>
+  </nav>
+</div>
+
+<script>
+var STUDENT = [
+  {t:'وزارة التربية والتعليم', d:'بوابة الوزارة: المناهج، القرارات، وأخبار الدراسة.', u:'https://moe.gov.eg', c:'المناهج المصرية', ico:'و'},
+  {t:'نفهم', d:'فيديوهات قصيرة تشرح مناهج الابتدائي والإعدادي والثانوي درس درس.', u:'https://www.nafham.com', c:'المناهج المصرية', ico:'ن'},
+  {t:'نجوى', d:'كتب تفاعلية ودروس للابتدائي، بأسئلة بتصحح نفسها.', u:'https://www.nagwa.com/ar/', c:'المناهج المصرية', ico:'ج'},
+  {t:'أكاديمية خان بالعربي', d:'رياضيات وعلوم ومهارات بالعربي، تمارين فورية ومجانية للأبد.', u:'https://ar.khanacademy.org', c:'المناهج المصرية', ico:'خ'},
+  {t:'مدرسة', d:'دروس عربية مجانية لكل المراحل، فيديوهات وتمارين.', u:'https://www.madrasa.org', c:'المناهج المصرية', ico:'س'},
+  {t:'Starfall', d:'تعلّم الحروف والأصوات والقراءة بالإنجليزي باللعب — مناسب لكي جي وأولى.', u:'https://www.starfall.com', c:'تعلّم مبكر', ico:'S'},
+  {t:'ABCya', d:'ألعاب تعليمية مجانية من كي جي لخامسة ابتدائي.', u:'https://www.abcya.com', c:'تعلّم مبكر', ico:'A'},
+  {t:'Unite for Literacy', d:'كتب مصوّرة قصيرة جدًا للمبتدئين، بصور وجُمل بسيطة.', u:'https://www.uniteforliteracy.com', c:'تعلّم مبكر', ico:'U'},
+  {t:'Storyline Online', d:'قصص إنجليزي مقروءة بصوت ممثلين، مع الصور متحركة.', u:'https://www.storylineonline.net', c:'إنجليزي', ico:'L'},
+  {t:'Reading Rockets', d:'أبحاث وأدلة عملية عن تعلّم القراءة، من الروضة لتالتة.', u:'https://www.readingrockets.org', c:'إنجليزي', ico:'R'}
+];
+var PARENTS = [
+  {t:'مراحل نمو الطفل — CDC', d:'قوائم المهارات اللي معظم الأطفال بيوصلوها في كل سن، بأمثلة.', u:'https://www.cdc.gov/act-early/milestones/index.html', c:'لأولياء الأمور', ico:'C'},
+  {t:'يونيسف — تنمية الطفل', d:'أدلة تربية وتنمية لولي الأمر، بالعربي.', u:'https://www.unicef.org/parenting/child-development', c:'لأولياء الأمور', ico:'U'},
+  {t:'مركز تنمية الطفل — هارفارد', d:'كيف بيتبني مخ الطفل، وأهمية التفاعل اليومي.', u:'https://developingchild.harvard.edu', c:'لأولياء الأمور', ico:'H'},
+  {t:'Zero to Three', d:'تنمية الطفل من الحمل لثلاث سنين، بمصادر للأهل.', u:'https://www.zerotothree.org', c:'لأولياء الأمور', ico:'Z'},
+  {t:'NAEYC', d:'معايير التربية المبكرة والتعليم المناسب لكل سن.', u:'https://www.naeyc.org', c:'لأولياء الأمور', ico:'N'},
+  {t:'يونسكو — التعليم', d:'تقارير عالمية عن التعليم والتعلم مدى الحياة.', u:'https://www.unesco.org/ar/education', c:'لأولياء الأمور', ico:'ي'}
+];
+
+function card(o){
+  var a = document.createElement('a');
+  a.className = 'mn-row';
+  a.href = o.u; a.target = '_blank'; a.rel = 'noopener noreferrer';
+  a.innerHTML = '<span class="mn-ico">' + o.ico + '</span>' +
+    '<span class="mn-row-b"><span class="mn-row-t">' + o.t + '</span>' +
+    '<span class="mn-row-d">' + o.d + '</span>' +
+    '<span class="mn-tag">' + o.c + '</span></span>' +
+    '<span class="mn-go"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></span>';
+  return a;
+}
+
+var cats = ['الكل'];
+STUDENT.forEach(function(o){ if (cats.indexOf(o.c) < 0) cats.push(o.c); });
+var catBox = document.getElementById('cats'), listBox = document.getElementById('list');
+var active = 'الكل';
+function renderCats(){
+  catBox.innerHTML = '';
+  cats.forEach(function(c){
+    var b = document.createElement('button');
+    b.className = 'mn-chip' + (c === active ? ' on' : '');
+    b.textContent = c;
+    b.onclick = function(){ active = c; renderCats(); renderList(); };
+    catBox.appendChild(b);
+  });
+}
+function renderList(){
+  listBox.innerHTML = '';
+  STUDENT.filter(function(o){ return active === 'الكل' || o.c === active; })
+    .forEach(function(o){ listBox.appendChild(card(o)); });
+}
+renderCats(); renderList();
+var pb = document.getElementById('parents');
+PARENTS.forEach(function(o){ pb.appendChild(card(o)); });
+</script>
+</body>
+</html>
