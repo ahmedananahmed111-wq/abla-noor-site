@@ -136,7 +136,14 @@
     pp.onclick=function(){ if(au.paused){ au.play(); pp.textContent='❚❚'; } else { au.pause(); pp.textContent='▶'; } };
     au.ontimeupdate=function(){ if(au.duration) tr.style.width=(au.currentTime/au.duration*100)+'%'; tm.textContent=fmt(au.currentTime); };
     au.onended=function(){ pp.textContent='▶'; };
-    au.onerror=function(){ tm.textContent='الصوت مش متاح'; };
+    var _alts=[base+'.mp3'];
+    if(/[a-z]$/.test(fid)) _alts.push(base.replace(/[a-z]$/,'')+'.mp3');
+    var _ai=0;
+    au.onerror=function(){
+      _ai++;
+      if(_ai<_alts.length){ au.src=_alts[_ai]; au.load(); tm.textContent=''; }
+      else { tm.textContent='الصوت مش متاح'; }
+    };
     var pv=document.getElementById('pv'), nx=document.getElementById('nx');
     if(pv) pv.onclick=function(){ if(i>0) location.hash='#/l/'+b.id+'/'+_pl[i-1]; };
     if(nx) nx.onclick=function(){ if(i<_pl.length-1) location.hash='#/l/'+b.id+'/'+_pl[i+1]; };
