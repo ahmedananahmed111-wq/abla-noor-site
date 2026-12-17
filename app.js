@@ -10,7 +10,7 @@
   function pageNo(f, bk){
     var m = f.match(/p(\d{3})/); var n = m ? parseInt(m[1],10) : 0;
     if(bk && bk.numOffset) n = Math.max(1, n - bk.numOffset);
-    var seg = /b$/.test(f) ? ' ب' : (/a$/.test(f) ? ' أ' : (/b2$/.test(f) ? ' ب2' : (/b3$/.test(f) ? ' ب3' : (/b4$/.test(f) ? ' ب4' : (/b5$/.test(f) ? ' ب5' : '')))));
+    var seg = /b$/.test(f) ? ' ب' : (/a$/.test(f) ? '' : (/b2$/.test(f) ? ' ب2' : (/b3$/.test(f) ? ' ب3' : (/b4$/.test(f) ? ' ب4' : (/b5$/.test(f) ? ' ب5' : '')))));
     return 'صفحة ' + n + seg;
   }
   function pageCount(b){
