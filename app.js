@@ -16,6 +16,14 @@
     var s={}; (b.files||[]).forEach(function(f){ var m=f.match(/p(\d{3})/); s[m?parseInt(m[1],10):f]=1; });
     return Object.keys(s).length;
   }
+  function pageIds(b){
+    var seen={}, out=[];
+    (b.files||[]).forEach(function(f){
+      var m=f.match(/p(\d{3})/); var k=m?m[1]:f;
+      if(!seen[k]){ seen[k]=f; out.push(f); }
+    });
+    return out;
+  }
   function top(title, sub, back){
     return '<div class="top">'+
       (back?'<button class="ib" onclick="location.hash=\''+back+'\'">›</button>':'<div class="logo"><img src="nour.jpg" alt=""></div>')+
@@ -100,7 +108,8 @@
     var p = prog();
     var h = '<div class="main"><div class="crumb">'+esc(grade(b.grade).name)+' ‹ '+esc(b.title)+'</div><div class="big">'+esc(b.term)+'</div>';
     h += '<div class="sec"><h3>الدروس</h3><span>'+pageCount(b)+' صفحة</span></div>';
-    h += b.files.map(function(f,i){
+    var _pv = pageIds(b);
+    h += _pv.map(function(f,i){
       var done = p[b.id+'/'+f];
       return '<button class="lesson" onclick="location.hash=\'#/l/'+b.id+'/'+f+'\'"><div class="play">'+(done?'✓':'▶')+'</div>'+
              '<div style="flex:1"><b>'+esc(pageNo(f))+'</b><s>'+(done?'اتفرجت عليه':'لسه')+'</s></div><s>'+(i+1)+'</s></button>';
@@ -111,7 +120,7 @@
 
   function lessonPage(bid, fid){
     var b = book(bid); if(!b) return home();
-    var i = b.files.indexOf(fid); if(i<0) i=0;
+    var _pl = pageIds(b); var i = _pl.indexOf(fid); if(i<0) i=0;
     var base = 'media/'+b.id+'/'+fid;
     app.classList.add('player');
     var h = '<div class="main"><div class="crumb">'+esc(b.title)+' ‹ '+esc(pageNo(fid))+'</div>';
@@ -119,7 +128,7 @@
     h += '<div id="miss" class="empty" style="display:none">الصفحة دي لسه بتترفع.<br>جرّب درس تاني دلوقتي.</div>';
     h += '<div class="audio"><button class="pl" id="pp">▶</button><div class="tr"><i id="tr"></i></div><div style="font-size:11px;font-weight:800;color:#8A7566" id="tm">00:00</div></div>';
     h += '<audio id="au" preload="metadata" src="'+base+'.mp3"></audio>';
-    h += '<div class="navrow"><button id="pv" '+(i<=0?'disabled':'')+'>› السابق</button><button id="nx" '+(i>=b.files.length-1?'disabled':'')+'>التالي ‹</button></div></div>';
+    h += '<div class="navrow"><button id="pv" '+(i<=0?'disabled':'')+'>› السابق</button><button id="nx" '+(i>=_pl.length-1?'disabled':'')+'>التالي ‹</button></div></div>';
     wrap(top(b.title, pageNo(fid), '#/b/'+b.id)+h, '#/curriculum');
     mark(b.id+'/'+fid);
     var au=document.getElementById('au'), pp=document.getElementById('pp'), tr=document.getElementById('tr'), tm=document.getElementById('tm');
@@ -129,8 +138,8 @@
     au.onended=function(){ pp.textContent='▶'; };
     au.onerror=function(){ tm.textContent='الصوت مش متاح'; };
     var pv=document.getElementById('pv'), nx=document.getElementById('nx');
-    if(pv) pv.onclick=function(){ if(i>0) location.hash='#/l/'+b.id+'/'+b.files[i-1]; };
-    if(nx) nx.onclick=function(){ if(i<b.files.length-1) location.hash='#/l/'+b.id+'/'+b.files[i+1]; };
+    if(pv) pv.onclick=function(){ if(i>0) location.hash='#/l/'+b.id+'/'+_pl[i-1]; };
+    if(nx) nx.onclick=function(){ if(i<_pl.length-1) location.hash='#/l/'+b.id+'/'+_pl[i+1]; };
   }
 
   function library(){
