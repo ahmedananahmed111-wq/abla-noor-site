@@ -38,9 +38,14 @@
       '<div><div class="ttl">'+esc(title)+'</div><div class="sub">'+esc(sub||C.tagline)+'</div></div>'+
       '<div class="spacer"></div></div>';
   }
+  function duaBlock(){
+    return '<div class="dua"><img class="ph" src="assets/father.jpg" alt=""><p>'+esc(C.dua)+'</p>'+
+      '<button class="dua-play" onclick="(function(b){var a=document.getElementById(\'duaAudio\');if(!a)return;if(a.paused){a.play();b.textContent=\'❚❚\';}else{a.pause();b.textContent=\'▶\';}})(this)" aria-label="تشغيل الدعاء">▶</button></div>'+
+      '<audio id="duaAudio" src="assets/dua.mp3" preload="none"></audio>';
+  }
   function bottom(active){
     var items=[['#/','⌂','الرئيسية'],['#/curriculum','▤','المنهج'],['library.html','★','المكتبة'],['age-guide.html','◷','دليل السن']];
-    return '<div class="bottom">'+items.map(function(it){
+    return duaBlock()+'<div class="bottom">'+items.map(function(it){
       var go = it[0].charAt(0)==='#' ? "location.hash='"+it[0]+"'" : "location.href='"+it[0]+"'";
       return '<button class="'+(active===it[0]?'on':'')+'" onclick="'+go+'"><span>'+it[1]+'</span>'+it[2]+'</button>';
     }).join('')+'</div>';
@@ -62,7 +67,7 @@
     h += '</div>';
     h += '<div class="sec"><h3>مكتبة الطالب</h3><span>'+C.library.length+' مصادر</span></div>';
     h += '<button class="btn" onclick="location.hash=\'#/library\'">افتح مكتبة الطالب</button>';
-    h += '<div class="dua"><div class="ph">۞</div><p>'+esc(C.dua)+'</p></div></div>';
+    h += '</div>';
     wrap(top(C.brand)+h, '#/');
   }
 

@@ -5,7 +5,7 @@
 window.CATALOG = {
   brand: "Miss Nour",
   tagline: "منصة التعليم المصرية",
-  dua: "اللهم اغفر له وارحمه واجعل قبره روضة من رياض الجنان",
+  dua: "اللهم اغفر له وارحمه واجعل قبره روضة من رياض الجنة",
   stages: [
     { id:"kg",      name:"كي جي",   icon:"ك", cls:"p",  note:"حروف وأرقام" },
     { id:"primary", name:"ابتدائي", icon:"ا", cls:"y",  note:"6 صفوف" },

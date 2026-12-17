@@ -195,3 +195,10 @@ button{font-family:inherit}
 .mn-band ul{margin:0;padding-inline-start:20px}
 .mn-band li{font-size:14.5px;font-weight:600;color:#4A3626;margin-bottom:5px;line-height:1.65}
 .mn-band .srcs{margin-top:12px;padding-top:10px;border-top:1px dashed var(--mn-line);display:flex;flex-wrap:wrap;gap:10px}
+
+.dua-wrap{padding:14px 14px 24px;max-width:680px;margin:0 auto}
+.dua{background:#fff;border-radius:20px;padding:12px;display:flex;gap:12px;align-items:center;box-shadow:0 6px 18px rgba(0,0,0,.07);border:1px solid #F5E7D8}
+.dua img.ph{width:52px;height:52px;border-radius:14px;object-fit:cover;object-position:center 20%;flex:none}
+.dua p{font-size:11.5px;color:#7A4A10;font-weight:700;line-height:1.7;margin:0}
+.dua .dua-play{margin-inline-start:auto;flex:none;width:38px;height:38px;border-radius:50%;border:0;background:#FF8A1F;color:#fff;font-size:15px;line-height:1;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.15);cursor:pointer}
+.dua .dua-play:active{transform:scale(.96)}

@@ -88,3 +88,7 @@ body{font-family:'Noto Kufi Arabic','Noto Sans Arabic',system-ui,sans-serif;back
 .res .g{width:42px;height:42px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;flex:none}
 .res b{font-size:13px;font-weight:800;display:block}
 .res s{font-size:10.5px;text-decoration:none;color:var(--mut);display:block;margin-top:2px}
+
+.dua img.ph{object-fit:cover;object-position:center 20%}
+.dua .dua-play{margin-inline-start:auto;flex:none;width:38px;height:38px;border-radius:50%;border:0;background:#FF8A1F;color:#fff;font-size:15px;line-height:1;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.15);cursor:pointer}
+.dua .dua-play:active{transform:scale(.96)}
