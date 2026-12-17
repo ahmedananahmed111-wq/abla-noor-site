@@ -1,0 +1,23 @@
+name: drive
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  d:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q gdown
+      - name: pull
+        run: |
+          gdown --folder "1DFmRg0jcGT04FSaEoMylCfteAYjZLa4Q" -O media/g2-mar-t1 --remaining-ok || true
+          gdown --folder "1F0cvmCEr4S5TvQOYyCpixHK__vUAkKMS" -O media/g2-isl-t1 --remaining-ok || true
+          gdown --folder "1FQGJ66ERBM-rRDq_2fKKnj5Dpxhk8YXG" -O media/g2-eng-t1 --remaining-ok || true
+          gdown --folder "1-9e_MPcsUcihBMXtLEvIUD0V5lNTn__a" -O media/g2-men-t1 --remaining-ok || true
+          ls -R media | head -40
+          git config user.name bot
+          git config user.email bot@local
+          git add -A
+          git diff --staged --quiet || git commit -m "media from drive"
+          git push
