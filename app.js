@@ -143,49 +143,32 @@
     pp.onclick=function(){ if(au.paused){ au.play(); pp.textContent='❚❚'; } else { au.pause(); pp.textContent='▶'; } };
     au.ontimeupdate=function(){ if(au.duration) tr.style.width=(au.currentTime/au.duration*100)+'%'; tm.textContent=fmt(au.currentTime); };
     var pg=document.getElementById('pg');
-    var cards=[], cardIdx=0, onCard=false, cardTimer=null;
+    var cues=[], curCard=null;
     (function(){
+      if(b.cards===false && !/[?&]cards=on/.test(location.search)) return;
       var m=fid.match(/p(\d{3})/); if(!m) return;
-      if(b.cards===false){ cards=[]; return; }
+      var cc=b.cues||{};
       (b.files||[]).forEach(function(f){
         var mm=f.match(/p(\d{3})(b\d*)$/); if(!mm||mm[1]!==m[1]) return;
-        cards.push(f);
+        var cu=cc[f]; if(!cu) return;
+        cues.push({f:f, at:+cu[0], end:+cu[1]});
       });
-      cards.sort(function(x,y){ var g=function(s){var t=s.match(/b(\d*)$/); return t&&t[1]?parseInt(t[1],10):1;}; return g(x)-g(y); });
+      cues.sort(function(x,y){ return x.at-y.at; });
     })();
-    function showBase(){
-      onCard=false; if(cardTimer){ clearTimeout(cardTimer); cardTimer=null; }
-      if(pg){ pg.style.display=''; pg.src=base+'.webp'; }
-      au.src=base+'.mp3'; au.load(); tr.style.width='0%'; tm.textContent='00:00';
+    function setImg(src){ if(pg && pg.getAttribute('src')!==src){ pg.style.display=''; pg.src=src; } }
+    function syncCard(){
+      if(!cues.length) return;
+      var t=au.currentTime||0, hit=null;
+      for(var k=0;k<cues.length;k++){ if(t>=cues[k].at && t<cues[k].end){ hit=cues[k].f; break; } }
+      if(hit!==curCard){ curCard=hit; setImg(hit ? ('media/'+b.id+'/'+hit+'.webp') : (base+'.webp')); }
     }
-    function showCard(f){
-      onCard=true; if(cardTimer){ clearTimeout(cardTimer); cardTimer=null; }
-      if(pg){ pg.style.display=''; pg.src='media/'+b.id+'/'+f+'.webp'; }
-      tr.style.width='0%';
-      au.src='media/'+b.id+'/'+f+'.mp3'; au.load();
-      var pr=au.play(); if(pr&&pr.catch) pr.catch(function(){});
-      cardTimer=setTimeout(function(){ if(onCard) showBase(); }, 8000);
-    }
-    au.onended=function(){
-      pp.textContent='▶';
-      if(!onCard && cards.length){
-        var f=cards[cardIdx % cards.length]; cardIdx++;
-        showCard(f); return;
-      }
-      if(onCard){ showBase(); }
-    };
-    au.ontimeupdate=function(){
-      if(au.duration) tr.style.width=(au.currentTime/au.duration*100)+'%';
-      tm.textContent=fmt(au.currentTime);
-      if(!onCard && cards.length && au.duration && au.paused && au.currentTime>=au.duration-0.4){
-        var f=cards[cardIdx % cards.length]; cardIdx++; showCard(f);
-      }
-    };
+    au.addEventListener('timeupdate', syncCard);
+    au.addEventListener('seeked', syncCard);
+    au.onended=function(){ pp.textContent='▶'; if(curCard){ curCard=null; setImg(base+'.webp'); } };
     var _alts=[base+'.mp3'];
     if(/[a-z]$/.test(fid)) _alts.push(base.replace(/[a-z]$/,'')+'.mp3');
     var _ai=0;
     au.onerror=function(){
-      if(onCard){ if(cardTimer){ clearTimeout(cardTimer); cardTimer=null; } cardTimer=setTimeout(function(){ if(onCard) showBase(); }, 8000); return; }
       _ai++;
       if(_ai<_alts.length){ au.src=_alts[_ai]; au.load(); tm.textContent=''; }
       else { tm.textContent='الصوت مش متاح'; }
