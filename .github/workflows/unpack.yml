@@ -1,0 +1,20 @@
+name: unpack
+on:
+  push:
+    paths:
+      - '*.zip'
+permissions:
+  contents: write
+jobs:
+  u:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: unpack
+        run: |
+          for z in *.zip; do [ -e "$z" ] || continue; unzip -o "$z" -d .; rm -f "$z"; done
+          git config user.name unpack-bot
+          git config user.email unpack@local
+          git add -A
+          git diff --staged --quiet || git commit -m "unpack media"
+          git push
