@@ -60,6 +60,9 @@ body{font-family:'Noto Kufi Arabic','Noto Sans Arabic',system-ui,sans-serif;back
 .play{width:36px;height:36px;border-radius:12px;background:linear-gradient(150deg,var(--or2),var(--or));display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;flex:none}
 .lesson b{font-size:12.5px;font-weight:700;flex:1;color:var(--ink)}
 .lesson s{font-size:10px;color:#A08B78;text-decoration:none}
+.vwrap{position:relative;width:100%;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#0B0B14;box-shadow:0 10px 26px rgba(0,0,0,.18)}
+.vwrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.vnote{margin-top:9px;font-size:11px;font-weight:700;color:#8A7566;line-height:1.7;text-align:center}
 .stage{width:100%;height:auto;display:block;background:#fff;border-radius:18px;box-shadow:0 10px 26px rgba(0,0,0,.10)}
 .acard{margin:-38px 10px 0;background:#FFFDF6;border:2px solid #E9C97A;border-radius:16px;padding:13px;text-align:center;
   font-weight:800;font-size:15px;color:#2A1B0E;box-shadow:0 8px 20px rgba(0,0,0,.12);position:relative;z-index:2;line-height:1.6}

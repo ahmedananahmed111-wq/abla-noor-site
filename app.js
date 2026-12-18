@@ -129,6 +129,13 @@
     wrap(top(b.title, grade(b.grade).name, '#/g/'+b.grade)+h, '#/curriculum');
   }
 
+  function videoFor(b, fid){
+    var m = fid.match(/p(\d{3})/); if(!m) return null;
+    var n = parseInt(m[1],10), vs = b.videos || [];
+    for(var i=0;i<vs.length;i++){ if(n >= vs[i].a && n <= vs[i].b) return vs[i].id; }
+    return null;
+  }
+
   function lessonPage(bid, fid){
     var b = book(bid); if(!b) return home();
     var _pl = pageIds(b); var i = _pl.indexOf(fid); if(i<0) i=0;
@@ -138,15 +145,25 @@
     var imgbase = 'media/'+b.id+'/'+imgfid;
     app.classList.add('player');
     var h = '<div class="main"><div class="crumb">'+esc(b.title)+' ‹ '+esc(pageNo(fid, b))+'</div>';
+    var vid = videoFor(b, fid);
+    var _muted=(b.noAudio||[]).indexOf(fid)>=0;
+    if(vid){
+      h += '<div class="vwrap"><iframe src="https://www.youtube-nocookie.com/embed/'+vid+'?rel=0&modestbranding=1" title="فيديو الدرس" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>';
+      h += '<div class="vnote">الفيديو بيغطي الدرس كامل. للتكبير أو الترجمة افتحه على يوتيوب.</div>';
+    } else {
     h += '<img class="stage" id="pg" src="'+imgbase+'.webp" alt="'+esc(pageNo(fid, b))+'" onerror="this.style.display=\'none\';var n=document.getElementById(\'miss\');if(n)n.style.display=\'block\';">';
     h += '<div id="miss" class="empty" style="display:none">الصفحة دي لسه بتترفع.<br>جرّب درس تاني دلوقتي.</div>';
     h += '<div class="audio"><button class="pl" id="pp">▶</button><div class="tr"><i id="tr"></i></div><div style="font-size:11px;font-weight:800;color:#8A7566" id="tm">00:00</div></div>';
-    var _muted=(b.noAudio||[]).indexOf(fid)>=0;
     h += _muted ? '<audio id="au" preload="none"></audio>' : '<audio id="au" preload="metadata" src="'+base+'.mp3"></audio>';
+    }
     h += '<div class="navrow"><button id="pv" '+(i<=0?'disabled':'')+'>› السابق</button><button id="nx" '+(i>=_pl.length-1?'disabled':'')+'>التالي ‹</button></div></div>';
     wrap(top(b.title, pageNo(fid, b), '#/b/'+b.id)+h, '#/curriculum');
     mark(b.id+'/'+fid);
     var au=document.getElementById('au'), pp=document.getElementById('pp'), tr=document.getElementById('tr'), tm=document.getElementById('tm');
+    if(vid){ var _pv=document.getElementById('pv'), _nx=document.getElementById('nx');
+      if(_pv) _pv.onclick=function(){ if(i>0) location.hash='#/l/'+b.id+'/'+_pl[i-1]; };
+      if(_nx) _nx.onclick=function(){ if(i<_pl.length-1) location.hash='#/l/'+b.id+'/'+_pl[i+1]; };
+      return; }
     function fmt(t){ t=Math.floor(t||0); return ('0'+Math.floor(t/60)).slice(-2)+':'+('0'+(t%60)).slice(-2); }
     pp.onclick=function(){ if(_muted) return; if(au.paused){ au.play(); pp.textContent='❚❚'; } else { au.pause(); pp.textContent='▶'; } };
     if(_muted){ pp.style.opacity='.35'; pp.textContent='▶'; tm.textContent='الصوت بيتحدّث'; }
