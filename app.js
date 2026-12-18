@@ -45,7 +45,7 @@
   }
   function bottom(active){
     var items=[['#/','⌂','الرئيسية'],['#/curriculum','▤','المنهج'],['library.html','★','المكتبة'],['age-guide.html','◷','دليل السن']];
-    return duaBlock()+'<div class="bottom">'+items.map(function(it){
+    return duaBlock()+'<div class="bpad"></div><div class="bottom">'+items.map(function(it){
       var go = it[0].charAt(0)==='#' ? "location.hash='"+it[0]+"'" : "location.href='"+it[0]+"'";
       return '<button class="'+(active===it[0]?'on':'')+'" onclick="'+go+'"><span>'+it[1]+'</span>'+it[2]+'</button>';
     }).join('')+'</div>';
