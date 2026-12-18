@@ -128,3 +128,10 @@ img{display:block}
   .lph{width:160px}
   .lt .t{font-size:16px}
 }
+
+/* curriculum */
+.chip.off{opacity:.55}
+.terms{display:flex;gap:10px;flex-wrap:wrap;padding:6px 0 4px}
+.la .badge{display:inline-block}
+.badge{font-size:12px;padding:6px 12px;border-radius:999px;background:var(--cream-2);color:var(--mut);border:1px solid var(--line);white-space:nowrap}
+.badge.on{background:var(--blue);color:#fff;border-color:var(--blue)}
