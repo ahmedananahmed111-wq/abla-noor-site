@@ -97,5 +97,5 @@ body{font-family:'Noto Kufi Arabic','Noto Sans Arabic',system-ui,sans-serif;back
 .dua .dua-play:active{transform:scale(.96)}
 
 /* keep the dua/father block clear of the fixed bottom nav */
-.dua{margin-bottom:92px}
-.player .dua{margin-bottom:168px}
+.dua{margin-bottom:118px}
+.player .dua{margin-bottom:190px}
