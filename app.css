@@ -83,6 +83,7 @@ body{font-family:'Noto Kufi Arabic','Noto Sans Arabic',system-ui,sans-serif;back
 .bottom button{background:none;border:0;color:rgba(255,255,255,.72);font-size:10px;text-align:center;font-weight:700;font-family:inherit;cursor:pointer;padding:6px 10px}
 .bottom button.on{color:#fff}
 .bottom button span{display:block;font-size:18px;margin-bottom:2px}
+.bottom button svg{width:23px;height:23px;display:block;margin:0 auto 3px}
 .empty{text-align:center;padding:40px 20px;color:var(--mut);font-size:13px;font-weight:700;line-height:1.9}
 .sumrow{background:#fff;border-radius:16px;padding:12px 14px;margin-bottom:9px;box-shadow:var(--sh);border-right:5px solid var(--y)}
 .sumrow b{font-size:12px;font-weight:800;color:var(--or);display:block;margin-bottom:4px}

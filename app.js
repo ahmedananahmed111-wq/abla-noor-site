@@ -44,7 +44,13 @@
       '<audio id="duaAudio" src="assets/dua.mp3" preload="none"></audio>';
   }
   function bottom(active){
-    var items=[['#/','⌂','الرئيسية'],['#/curriculum','▤','المنهج'],['library.html','★','المكتبة'],['age-guide.html','◷','دليل السن']];
+    var IC={
+      home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.6 12 3.2l9 7.4"/><path d="M5.6 9.6V20h12.8V9.6"/></svg>',
+      book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h10.5a1.5 1.5 0 0 1 1.5 1.5V20H6.5A1.5 1.5 0 0 1 5 18.5z"/><path d="M9.5 4v16"/></svg>',
+      star:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.6 9.7l5.8-.8z"/></svg>',
+      clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.4"/><path d="M12 7.4V12l3.2 2"/></svg>'
+    };
+    var items=[['#/',IC.home,'الرئيسية'],['#/curriculum',IC.book,'المنهج'],['library.html',IC.star,'المكتبة'],['age-guide.html',IC.clock,'دليل السن']];
     return duaBlock()+'<div class="bpad"></div><div class="bottom">'+items.map(function(it){
       var go = it[0].charAt(0)==='#' ? "location.hash='"+it[0]+"'" : "location.href='"+it[0]+"'";
       return '<button class="'+(active===it[0]?'on':'')+'" onclick="'+go+'"><span>'+it[1]+'</span>'+it[2]+'</button>';
